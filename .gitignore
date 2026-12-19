@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+# STM32 build outputs
+Debug/
+Release/
+*.elf
+*.map
+*.list
+*.o
+*.d
+# Optional: ignore raw large captures if not needed
+*_test.csv

@@ -1,0 +1,9 @@
+../Core/Src/main.c:74:14:parse_json_float	4
+../Core/Src/main.c:86:13:has_json_key	1
+../Core/Src/main.c:93:12:parse_json_int	4
+../Core/Src/main.c:105:14:clampf	3
+../Core/Src/main.c:113:14:compute_anomaly_score_fallback	1
+../Core/Src/main.c:121:13:process_esp_packet	17
+../Core/Src/main.c:208:5:main	6
+../Core/Src/main.c:277:6:SystemClock_Config	3
+../Core/Src/main.c:326:6:Error_Handler	1

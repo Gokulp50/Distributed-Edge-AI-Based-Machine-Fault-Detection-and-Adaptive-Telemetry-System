@@ -1,0 +1,98 @@
+{
+  "normal_simulated": {
+    "protocol_version": 1,
+    "msg_type": "TELEMETRY_REPORT",
+    "seq": 42,
+    "timestamp_ms": 84500,
+    "data_source": "SIMULATED",
+    "experiment_mode": "STAT_FEATURES",
+    "ai_engine": "MOCK_AI",
+    "score_type": "MOCK_NORMALIZED",
+    "score_direction": "HIGHER_IS_WORSE",
+    "learning_status": "COMPLETE",
+    "machine_state": "NORMAL",
+    "severity": "INFO",
+    "anomaly_score": 0.14,
+    "threshold_warning": 0.45,
+    "threshold_anomaly": 0.70,
+    "sensor_error": false,
+    "sensors": {
+      "mpu6050_status": "OK",
+      "dht11_status": "OK",
+      "accel_x_g": 0.012,
+      "accel_y_g": -0.008,
+      "accel_z_g": 1.004,
+      "temp_ambient_c": 27.4,
+      "humidity_pct": 54.2,
+      "features": {
+        "rms_g": 0.18,
+        "mean_g": 0.009,
+        "std_g": 0.179,
+        "peak_g": 0.42,
+        "crest_factor": 2.33
+      }
+    },
+    "adaptive": {
+      "sampling_rate_hz": 100,
+      "report_interval_ms": 2000,
+      "uart_frame_bytes": 122,
+      "http_payload_bytes": 612,
+      "packet_bytes": 122
+    },
+    "health": {
+      "esp32_connected": true,
+      "stm32_connected": true,
+      "esp8266_wifi_connected": true,
+      "invalid_packets": 0,
+      "reconnections": 0
+    }
+  },
+  "sensor_error_mpu6050": {
+    "protocol_version": 1,
+    "msg_type": "ALERT_EVENT",
+    "seq": 43,
+    "timestamp_ms": 85500,
+    "data_source": "SIMULATED",
+    "experiment_mode": "STAT_FEATURES",
+    "ai_engine": "MOCK_AI",
+    "score_type": "MOCK_NORMALIZED",
+    "score_direction": "HIGHER_IS_WORSE",
+    "learning_status": "COMPLETE",
+    "machine_state": "SENSOR_ERROR",
+    "severity": "ERROR",
+    "anomaly_score": null,
+    "threshold_warning": 0.45,
+    "threshold_anomaly": 0.70,
+    "sensor_error": true,
+    "sensors": {
+      "mpu6050_status": "ERROR",
+      "dht11_status": "OK",
+      "accel_x_g": 0.0,
+      "accel_y_g": 0.0,
+      "accel_z_g": 0.0,
+      "temp_ambient_c": 27.5,
+      "humidity_pct": 54.1,
+      "features": {
+        "rms_g": 0.0,
+        "mean_g": 0.0,
+        "std_g": 0.0,
+        "peak_g": 0.0,
+        "crest_factor": 0.0
+      }
+    },
+    "adaptive": {
+      "sampling_rate_hz": 100,
+      "report_interval_ms": 1000,
+      "uart_frame_bytes": 122,
+      "http_payload_bytes": 618,
+      "packet_bytes": 122
+    },
+    "health": {
+      "esp32_connected": true,
+      "stm32_connected": true,
+      "esp8266_wifi_connected": true,
+      "invalid_packets": 0,
+      "reconnections": 0
+    }
+  }
+}

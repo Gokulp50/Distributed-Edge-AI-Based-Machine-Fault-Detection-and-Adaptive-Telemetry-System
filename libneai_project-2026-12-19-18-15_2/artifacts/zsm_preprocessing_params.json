@@ -1,0 +1,57 @@
+[
+  {
+    "pooling": {
+      "input_dimension": {
+        "n_samples": 15,
+        "n_features": 256,
+        "n_channels": 3
+      },
+      "output_dimension": {
+        "n_samples": 15,
+        "n_features": 120,
+        "n_channels": 3
+      },
+      "context": null,
+      "strategy": "discard_first",
+      "output_percentage": 47,
+      "n_windows": 1
+    }
+  },
+  {
+    "extract_features": {
+      "input_dimension": {
+        "n_samples": 15,
+        "n_features": 120,
+        "n_channels": 3
+      },
+      "output_dimension": {
+        "n_samples": 15,
+        "n_features": 16,
+        "n_channels": 3
+      },
+      "context": {
+        "_frozen": false,
+        "fft_size": 64
+      },
+      "features": [
+        "peak_value",
+        "peak_fft",
+        "n95",
+        "num_zero_crossings",
+        "n5",
+        "mean",
+        "psd_fft",
+        "median",
+        "crest_factor",
+        "std",
+        "n75",
+        "peak_index_fft",
+        "n25",
+        "minimum",
+        "skewness",
+        "shape_factor"
+      ],
+      "entropy_bins": 20
+    }
+  }
+]

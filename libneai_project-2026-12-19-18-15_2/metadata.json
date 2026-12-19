@@ -1,0 +1,91 @@
+{
+    "accelerators": [],
+    "algorithm_type": "on_board_training",
+    "commit": "HEAD",
+    "compilation_date": "2026-12-19T14:28:04.943126",
+    "compilation_flags": {
+        "float_abi": "hard",
+        "fshort_enums": true,
+        "short_wchar": false
+    },
+    "compilation_str": "{'compilation_dict':{'request_type':'library','api':{'env':'PROD','version':'v3'},'version':{'web_api':{'env':'PROD','version':'v3'},'local_api':{'version':'2026.11.06.0','platform':'win64'},'studio':'5.3.0'},'compilation_flags':{'float_abi':'hard','short_wchar':false,'fshort_enums':true,'use_knowledge':false},'mcu':'cortex-m4_st_stm32f4_stm32f407g-disc1','sensor':'','accelerators':[],'request_origin':'manual','algorithm_type':'on_board_training','lib_version':'v3_ac99ddd','info':{'progression':{'evals_done':4800,'optimization_progress':1.0,'elapsed_time':1219,'cpu_info':{'cpu_nb_cores':8,'cpu_nb_cores_for_optimization':5},'state':'finished'},'max_ram':192000,'max_flash':1024000,'optimization_global_id':'491150edab66f417d28cd04ec4d745ef','version':{'local_api':'2026.11.06.0','studio':'5.3.0'},'creation_date':'2026-12-19T13:59:00+00:00'},'class_names':'nominal,anomaly','results':[{'result_id':48,'combination':{'type':'anomaly_detection','name':'ZSM','params':{'z_mean_factor':0.11,'z_max_factor':0.43,'threshold_ratio':0.96,'z_score_norm':'abs','sensitivity':0.95,'tmp_dir_path':null},'preprocessing_chain':[{'pooling':{'strategy':'discard_first','output_percentage':47,'n_windows':1}},{'extract_features':{'features':['peak_value','peak_fft','n95','num_zero_crossings','n5','mean','psd_fft','median','crest_factor','std','n75','peak_index_fft','n25','minimum','skewness','shape_factor'],'entropy_bins':20}}]},'model':null,'performance':{'performance':{'score':0.9741,'main_kpi':0.9833},'memory_usage':{'estimated_ram':3500,'estimated_flash':416,'estimated_flash_knowledge':null}},'learning_min_lines':12,'knowledge':'eNqdlutu20gMhV-l8O-tMRdyLvsqRWGotpIYtSXDdtq0Qd59P44kJ12kWGyNIIk4HF4OD4_8vDqd-9N53PaXy364X_394dPz6jSOh-nhebUfTo_XzW5_7IfLfhyabdhcuuPp0F948vrXBwx3fXd9PDdL0NRM24duGPqDmeILlvHx-n9D-eDeDbUdh2v_dOVxeDwcMFyu5-7a3__AstrtL9vuvNvc7c-X6-o18ak_b_vh2t33eElugb_vh934vaV6IfDziqjnbnt9W8SfYPC7wv8Eg_QfEDyv7u6um8v-p_WVxA7fXP-0OvXd18237vDYGxjtiQv2_1C1_Xk8bn7253GzPY-NBZdmbWfHvhvatctuuXXsd_vJuCUFUIHXeF61Kezazay3TODbP93yhSnmftgfH4_txtf--wD12v8P3alfon3GwLDO4-nH5st-aLxyLy9mPo67_tD6vuzvh-6wOfTDjXZvkY08T6ObwZFiaez8uv-2vxpb3LpKtU8pLleXPR7XB_p6GA-7DaTaj5OXNq9cVEIMueL2c2PgLAWbk3d1-oiLVaPq5NU9vXWS6Nonew2qWV4jveYFIZv82r172D1xqMsh0f99Mb5_1u5559ppG0IDrzsPzHyz7Q6NXaFdvWzHc78ZxvPRVqr70ib0i-9mO1wXwjaWwDUg8FF8jCGJhCA-sWbkcyCTnE9ShZZDsksfDa8IoIaFeCk-l-Y8HRmWwQAvkhW_-UKWIETg2OfkGAMgeZUSffBafSw59h-d3rwztZRs2UNMzVtVvQhXqA7_qb4QSsxaiFNC9l7m-0T0KQk_WTTCJx_XsX0sqfhSl0ylJp80Jf5KLGnu4T0s1GWKEhSipJpi0laVlZAIUbSKFYpjqB7HqC45yTnoAiVtacjiSpZSkvrJORWrE4R9llRdmKHkl6_ZOeJEwPHeCGf-1gTXEw3TemxFBHKlUJSiHNYJyMnZ24pkTU69S2LeQcSKcuJr9HB5AZKimSZnUp3O96XkQs9BhULBhPtl7RuQwSUmCfaTpyd7-1RX1fsJCZ_VnEOBDGWqH_i0phJq4RSW5AlFUeKpJNKJzLZSfC2-SE0UO2NYrAs1rKKz0tvdwEiEVtXDsRt-0DBBNV8ZrubqJxvxwTVTA0D99SGsUwbcKoUevWgqC3jmmiLkAuqsM9DeMTrbf3Qimc2KirCs5JpqZiay0MLgQHISQW2oPq1Tk49YPHPOIU9JMIIwrSM9qTZbKY0-PkSXgm9JvFSEKWUBIehX5hzOpYwMhqpO5PMs5G2dOSKHrxCTW4FNnVnoPDRVuqosJKMOcxOwViE7WVmpbLx_JaKxMEEZRRtjYgBLrEDdDIiJsBxMuA2OvMSG6aw7-gCe6ZaixlRy6yvXmRCOMZXgiQVviLI4e8qsSRW4al3mD3qUj1zgJ656gC1IPBM29DX7fOszkscYlVgBiKxL3Pdg4c1AuRJYqpyBN0_EqDZoU6DMiobbVjEx5mLKx6L4UMJSnGfzK9FFKMWU6gYTqwMVhdxRcnqLLDtbWbNUoiZpojKFgvvRZVtKhi5tcQkPFQs6EzPLor8gy3hICzyQPjYegVUGmCi2fIS7EcArJEDsKD7HG7K-GAhihfMGrGLIoi8wPbGCNavWJVlODJ66eAWY-i81V8hQue8SL1pwacjaOwOoEWzH3HRhG0sNZQFDWUPmP5nB1KZCl5Fos0KSUGLOpr4wlLdAWYJgQ7LRIUU9yyzTC640zzHQK8O-lQ690Q2kMxcPDbmia0qGQjSq2o7f4BqF4Lw07M2DYs2y6MS0CU0EB1uWmzdV2jqS2Njob_ZIXqsRiiMVRsW6lgzDHc0ChHvlNyy09wsiHWzl5hCoOJRD3iZWNADQyWgnrHI08TGKICPq2TtFOBFiE7P0-Z3vIr_7HoK9prffXrbfMGV2mu9G6sHNuBZvF9vx7ZvJ_BhfXv4BddEOxw==','knowledge_dat':null,'commit_tag_used':'v3_ac99ddd'}],'data':{'nb_cols':768,'nb_lines':[[{'file_type':'nominal','nb_lines':30},{'file_type':'anomaly','nb_lines':30}]]},'toolchain_type':'gcc','only_emulators':false},'sign':139032,'license_key':'***'}",
+    "compile_emulators": true,
+    "compile_library": true,
+    "data": {
+        "nb_cols": 768,
+        "nb_lines": [
+            [
+                {
+                    "file_type": "nominal",
+                    "nb_lines": 30
+                },
+                {
+                    "file_type": "anomaly",
+                    "nb_lines": 30
+                }
+            ]
+        ]
+    },
+    "learning_min_lines": 12,
+    "lib_limited": false,
+    "library_id": "6b2694752eff9844b5d9ac00",
+    "library_md5sum": "a5f1961442071193546687a28c47cb99",
+    "mcu": "cortex-m4_st_stm32f4_stm32f407g-disc1",
+    "mcu_cpn": "STM32F407G-DISC1",
+    "mcu_display_name": "STM32F407G-DISC1 - STMicroelectronics",
+    "mcu_family": "STM32F4 Series",
+    "mcu_group": "demo",
+    "mcu_type": "cortex-m4",
+    "mcu_vendor": "STMicroelectronics",
+    "optimization_info": {
+        "creation_date": "2026-12-19T13:59:00+00:00",
+        "max_flash": 1024000,
+        "max_ram": 192000,
+        "optimization_global_id": "491150edab66f417d28cd04ec4d745ef",
+        "progression": {
+            "cpu_info": {
+                "cpu_nb_cores": 8,
+                "cpu_nb_cores_for_optimization": 5
+            },
+            "elapsed_time": 1219,
+            "evals_done": 4800,
+            "optimization_progress": 1.0,
+            "state": "finished"
+        },
+        "version": {
+            "local_api": "2026.11.06.0",
+            "studio": "5.3.0"
+        }
+    },
+    "performance": {
+        "memory_usage": {
+            "estimated_flash": 416,
+            "estimated_flash_knowledge": null,
+            "estimated_ram": 3500
+        },
+        "performance": {
+            "main_kpi": 0.9833,
+            "score": 0.9741
+        }
+    },
+    "request_type": "library",
+    "sensor": "",
+    "studio_info": {
+        "local_api": {
+            "platform": "win64",
+            "version": "2026.11.06.0"
+        },
+        "studio": "5.3.0",
+        "web_api": {
+            "env": "PROD",
+            "version": "v3"
+        }
+    },
+    "toolchain_version": "arm-none-eabi-gcc (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009",
+    "user_info": {
+        "company": "Rvce",
+        "email": "gokulp.ec24@rvce.edu.in",
+        "first_name": "Gokul",
+        "last_name": "P"
+    }
+}

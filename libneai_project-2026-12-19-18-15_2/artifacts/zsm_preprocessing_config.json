@@ -1,0 +1,32 @@
+[
+  {
+    "pooling": {
+      "strategy": "discard_first",
+      "output_percentage": 47,
+      "n_windows": 1
+    }
+  },
+  {
+    "extract_features": {
+      "features": [
+        "peak_value",
+        "peak_fft",
+        "n95",
+        "num_zero_crossings",
+        "n5",
+        "mean",
+        "psd_fft",
+        "median",
+        "crest_factor",
+        "std",
+        "n75",
+        "peak_index_fft",
+        "n25",
+        "minimum",
+        "skewness",
+        "shape_factor"
+      ],
+      "entropy_bins": 20
+    }
+  }
+]

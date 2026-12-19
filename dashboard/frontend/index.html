@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPERATE — Edge-AI Machine Fault Detection</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-name">OPERATE</span>
+      <span class="env-pill">
+        <span class="status-dot" id="ws-dot"></span>
+        <span id="conn-label">Connecting</span>
+      </span>
+    </div>
+
+    <div class="top-search">
+      <input type="text" id="filter-input" placeholder="Filter alerts by state, severity, or source..." />
+    </div>
+
+    <div class="top-right">
+      <span class="meta-badge mock" id="source-badge">SIMULATED</span>
+      <span class="meta-badge mock" id="ai-badge">MOCK_AI</span>
+      <span class="meta-badge" id="exp-badge">STAT_FEATURES</span>
+      <span class="avatar" title="Edge-AI Monitor">AI</span>
+    </div>
+  </header>
+
+  <!-- 3-Column Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <div class="nav-label">Platform</div>
+        <a href="#sec-overview" class="nav-item active">
+          <span class="nav-item-left"><span class="status-dot lime"></span>Overview</span>
+        </a>
+        <a href="#sec-sensors" class="nav-item">
+          <span class="nav-item-left">Live Sensors</span>
+          <span class="nav-count" id="nav-pkt-count">0</span>
+        </a>
+        <a href="#sec-ai" class="nav-item">
+          <span class="nav-item-left">AI Anomaly</span>
+          <span class="nav-count" id="nav-anom-count">0</span>
+        </a>
+
+        <div class="nav-label">Operations</div>
+        <a href="#sec-adaptive" class="nav-item">
+          <span class="nav-item-left">Adaptive Telemetry</span>
+        </a>
+        <a href="#sec-alerts" class="nav-item">
+          <span class="nav-item-left">Event Logs</span>
+        </a>
+
+        <div class="nav-label">System</div>
+        <a href="/api/export/telemetry.csv" class="nav-item">
+          <span class="nav-item-left">Export Telemetry CSV</span>
+        </a>
+        <a href="/api/export/alerts.csv" class="nav-item">
+          <span class="nav-item-left">Export Alerts CSV</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-health">
+        <div class="nav-label" style="padding-left:0;">System Health</div>
+        <div class="health-bar-row">
+          <div class="health-bar-head"><span>ESP32 Node</span><span id="bar-esp32-txt">OFF</span></div>
+          <div class="bar-track">
+            <div class="bar-fill muted" id="bar-esp32" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="health-bar-row">
+          <div class="health-bar-head"><span>STM32 Edge</span><span id="bar-stm32-txt">OFF</span></div>
+          <div class="bar-track">
+            <div class="bar-fill muted" id="bar-stm32" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="health-bar-row">
+          <div class="health-bar-head"><span>ESP8266 Wi-Fi</span><span id="bar-esp8266-txt">OFF</span></div>
+          <div class="bar-track">
+            <div class="bar-fill muted" id="bar-esp8266" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="health-bar-row">
+          <div class="health-bar-head"><span>BW Saved</span><span id="bar-bw-txt">0.0%</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" id="bar-bw" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Main Column -->
+    <main class="main-col" id="sec-overview">
+      <!-- 4 Sparkline KPI Cards -->
+      <section class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-title">Vibration RMS</span>
+          <strong class="kpi-big" id="kpi-rms">-- g</strong>
+          <div class="spark-wrap"><canvas id="spark-rms"></canvas></div>
+          <span class="kpi-delta" id="kpi-peak-sub">Peak: -- g</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-title">Crest Factor</span>
+          <strong class="kpi-big" id="kpi-crest">--</strong>
+          <div class="spark-wrap"><canvas id="spark-crest"></canvas></div>
+          <span class="kpi-delta" id="kpi-env-sub">Ambient: -- °C / -- %</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-title">Anomaly Score</span>
+          <strong class="kpi-big" id="kpi-ai-status">--</strong>
+          <div class="spark-wrap"><canvas id="spark-ai"></canvas></div>
+          <span class="kpi-delta coral" id="kpi-ai-sub">Threshold: 0.70 (MOCK_AI)</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-title">Bandwidth Saved</span>
+          <strong class="kpi-big" id="stat-bw">0.0%</strong>
+          <div class="spark-wrap"><canvas id="spark-bw"></canvas></div>
+          <span class="kpi-delta muted" id="kpi-pkt-sub">0 adaptive / 0 fixed</span>
+        </div>
+      </section>
+
+      <!-- Filter Tabs & Window Selector -->
+      <div class="toolbar">
+        <div class="tabs" id="state-tabs">
+          <button class="tab-btn active" data-filter="ALL" type="button">All</button>
+          <button class="tab-btn" data-filter="WARNING" type="button">Warning</button>
+          <button class="tab-btn" data-filter="ANOMALY" type="button">Anomaly</button>
+          <button class="tab-btn" data-filter="SENSOR_ERROR" type="button">Sensor Error</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="panel-sub" id="last-update">Last update: --</span>
+          <select id="time-range" class="window-select">
+            <option value="30">Last 30 pts</option>
+            <option value="60" selected>Last 60 pts</option>
+            <option value="120">Last 120 pts</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scrollable Alerts & Event History Table -->
+      <section class="panel table-panel" id="sec-alerts">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Event / Engine</th>
+                <th>Severity</th>
+                <th>RMS / Peak</th>
+                <th>Ambient</th>
+                <th>AI Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-body">
+              <tr>
+                <td colspan="6" class="muted center" style="padding:20px;">Waiting for telemetry events...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Sensor Charts -->
+      <section class="charts-grid" id="sec-sensors">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Acceleration X / Y / Z (g)</span>
+            <span class="panel-sub">MPU6050 3-Axis</span>
+          </div>
+          <div class="chart-box"><canvas id="chart-accel"></canvas></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Ambient Temp (°C) &amp; Humidity (%)</span>
+            <span class="panel-sub">DHT11</span>
+          </div>
+          <div class="chart-box"><canvas id="chart-env"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Horizontally Scrollable AI Anomaly Chart -->
+      <section class="panel" id="sec-ai">
+        <div class="panel-head">
+          <span class="panel-title">AI Anomaly Score vs. Thresholds</span>
+          <span class="panel-sub">Learning: <strong id="ai-learning">--</strong> | Scroll horizontally →</span>
+        </div>
+        <div class="chart-scroll">
+          <div class="chart-scroll-inner" id="ai-chart-inner">
+            <canvas id="chart-ai"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Adaptive Telemetry Interval Chart -->
+      <section class="panel" id="sec-adaptive">
+        <div class="panel-head">
+          <span class="panel-title">Adaptive Reporting Interval (ms)</span>
+          <span class="panel-sub">Sampling: <strong id="adp-fs">-- Hz</strong> | Interval: <strong id="adp-interval">--
+              ms</strong></span>
+        </div>
+        <div class="chart-box"><canvas id="chart-interval"></canvas></div>
+      </section>
+    </main>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector">
+      <div>
+        <div class="nav-label" style="padding:0 0 8px;">● LIVE CONDITION</div>
+        <div class="inspector-card">
+          <div class="insp-kicker" id="insp-kicker">WAITING FOR STREAM</div>
+          <div class="insp-heading" id="kpi-state">DISCONNECTED</div>
+          <div class="insp-desc" id="insp-desc">Connect the simulator or ESP8266 gateway to stream live telemetry.</div>
+
+          <div class="code-box">
+            <div class="code-line dim"><span>SENSOR STATUS</span><span id="code-sensors">MPU:-- DHT:--</span></div>
+            <div class="code-line good"><span>+ RMS / PEAK</span><span id="code-vib">-- / -- g</span></div>
+            <div class="code-line dim"><span> CREST FACTOR</span><span id="code-crest">--</span></div>
+            <div class="code-line warn"><span> AI SCORE</span><span id="code-ai">--</span></div>
+            <div class="code-line bad"><span>- LOSS / INVALID</span><span id="code-loss">0 / 0</span></div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-lime" href="/api/export/telemetry.csv">Export CSV</a>
+            <a class="btn btn-dark" href="/api/export/alerts.csv">Alerts CSV</a>
+          </div>
+          <button class="btn-link" id="btn-reset" type="button">Reset demonstration data</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-label" style="padding:0 0 8px;">Adaptive Telemetry</div>
+        <div class="kv-list">
+          <div class="kv-row"><span>Adaptive Packets</span><strong id="stat-pkts">0</strong></div>
+          <div class="kv-row"><span>Fixed Baseline</span><strong id="stat-fixed-pkts">0</strong></div>
+          <div class="kv-row"><span>Adaptive Bytes</span><strong id="stat-bytes">0 B</strong></div>
+          <div class="kv-row"><span>Sampling Rate</span><strong id="kv-fs">-- Hz</strong></div>
+          <div class="kv-row"><span>Report Interval</span><strong id="kv-int">-- ms</strong></div>
+          <div class="kv-row"><span>Reconnections</span><strong id="hlth-recon">0</strong></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-label" style="padding:0 0 8px;">Recent Alerts</div>
+        <div id="queue-list">
+          <div class="muted" style="font-size:11.5px;">No anomalies or warnings yet.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
